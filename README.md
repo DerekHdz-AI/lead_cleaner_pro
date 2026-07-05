@@ -1,66 +1,53 @@
-# Lead Cleaner Pro
+# 🧼 Lead Cleaner Pro
 
-Une, limpia y estandariza contactos duplicados provenientes de múltiples plataformas — en segundos, no en horas.
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Pandas](https://img.shields.io/badge/pandas-150458?style=for-the-badge&logo=pandas&logoColor=white)
+![Data Cleansing](https://img.shields.io/badge/Data_Cleansing-005571?style=for-the-badge)
 
-## El problema
+Merge, clean, and standardize duplicate leads from multiple sources in seconds, eliminating manual spreadsheet overhead for real estate agents and sales teams.
 
-Los agentes inmobiliarios (y en general, cualquier negocio que capta leads por varios canales) descargan contactos de Facebook Ads, su página web y ferias/eventos. Cada plataforma exporta con columnas y formatos distintos, y muchos contactos terminan duplicados entre fuentes. Revisar esto a mano toma horas cada semana, y es fácil que se pierdan prospectos por errores de captura o formato.
+## 🌍 Project Overview
+Real estate agents and businesses capture leads through various channels: Facebook Ads, web forms, and in-person events. Every platform exports data using entirely different schemas, columns, and text formats. This script automates the process of ingestion, unifies unstructured data into a standardized single schema, performs intelligent deduplication based on phone numbers and emails, and outputs a production-ready Excel report with custom styling.
 
-## Qué hace este script
+---
 
-- Lee 3 archivos CSV con **columnas y formatos distintos** entre sí (Facebook, formulario web, y captura manual en feria)
-- Unifica las columnas a un formato estándar (`Nombre`, `Telefono`, `Email`)
-- Limpia y estandariza cada campo: nombres con formato consistente, teléfonos sin símbolos ni espacios, correos en minúsculas y sin espacios
-- Elimina duplicados de forma inteligente: un contacto se considera duplicado si coincide su **teléfono o su correo** (no exige que ambos coincidan, ya que no todos los leads traen los dos datos)
-- Exporta un **Excel maestro con formato profesional**: encabezados destacados, columnas con ancho ajustado, y fila de encabezado congelada para facilitar la lectura
+## 📐 Qué hace este script (How it Works)
 
-## Antes / Después
+*   **Ingesta Multiplataforma:** Lee archivos CSV con **columnas y formatos distintos** entre sí (Facebook, formulario web, y captura manual en ferias).
+*   **Normalización de Datos:** Unifica las columnas dispares a un formato estándar (`Nombre`, `Telefono`, `Email`).
+*   **Limpieza Estricta:** Estandariza nombres con mayúsculas consistentes, limpia teléfonos eliminando símbolos, espacios o prefijos redundantes, y unifica correos en minúsculas puras.
+*   **Deduplicación Inteligente:** Detecta duplicados cruzando coincidencias en **teléfono o correo** de forma independiente, asegurando la captura correcta incluso si el lead no proporcionó ambos datos.
+*   **Reporte Ejecutivo:** Exporta un **Excel maestro con formato profesional** utilizando `openpyxl`, con encabezados destacados, ancho de columnas autoajustado y paneles congelados para facilitar la navegación del equipo de ventas.
 
-**Antes:** 3 archivos CSV de fuentes distintas, 102 contactos en total, con teléfonos en varios formatos, nombres inconsistentes y contactos repetidos entre plataformas.
+## 📊 Antes / Después (Before vs After)
+
+**Antes:** 3 archivos CSV de fuentes distintas, 102 contactos en total, con formatos inconsistentes y registros repetidos entre plataformas.
 
 ![CSV desordenado antes de limpiar](screenshots/before.png)
 
-**Después:** 1 Excel limpio con 64 contactos únicos, formato uniforme y listo para usarse en campañas o seguimiento.
+**Después:** 1 archivo Excel unificado con 64 contactos únicos, formato uniforme y listo para ser importado en cualquier CRM o campaña de email marketing.
 
 ![Excel limpio con formato final](screenshots/after.png)
 
-| Métrica | Antes | Después |e
-|---|---|---|
-| Archivos | 3 fuentes distintas | 1 archivo maestro |
-| Contactos totales | 102 | 64 |
-| Duplicados eliminados | — | 38 |
-| Formato de teléfono | Múltiples formatos | 1 formato estándar |
-| Tiempo del proceso | Horas (manual) | Segundos |
+| Métrica (Metrics) | Antes (Before) | Después (After) |
+| :--- | :--- | :--- |
+| **Archivos** | 3 fuentes distintas | 1 archivo maestro |
+| **Contactos totales** | 102 | 64 |
+| **Duplicados eliminados** | — | 38 |
+| **Formato de teléfono** | Múltiples formatos | 1 formato estándar |
+| **Tiempo del proceso** | Horas (manual) | Segundos |
 
-## Cómo se usa
+## 🚀 Cómo se usa (How to Run)
 
 ```bash
 # 1. Clona el repositorio
-git clone https://github.com/tu-usuario/lead_cleaner_pro.git
+git clone [https://github.com/tu-usuario/lead_cleaner_pro.git](https://github.com/tu-usuario/lead_cleaner_pro.git)
 cd lead_cleaner_pro
 
 # 2. Instala las dependencias
-pip install requirements.txt
+pip install -r requirements.txt
 
 # 3. Coloca tus archivos CSV en la misma carpeta
-#    (o ajusta las rutas en el script)
 
 # 4. Corre el script
 python lead_cleaner_pro.py
-```
-
-El resultado se genera automáticamente como `Leads_Report.xlsx` en la misma carpeta, ya con formato aplicado.
-
-## Tecnologías
-
-- Python 3
-- pandas — lectura, limpieza y unificación de datos
-- openpyxl — exportación a Excel con formato profesional
-
-## ¿Te interesa algo similar para tu negocio?
-
-Si manejas listas de contactos, clientes o leads en Excel/CSV desde distintas fuentes y quieres automatizar la limpieza, escríbeme:
-
-- Fiverr: [derekhernandezh]
-- LinkedIn: [linkedin.com/in/derek-hernandez-8a25aa41b/]
-- Email: [derekhernandezhdz@gmail.com]
